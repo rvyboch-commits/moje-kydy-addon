@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Oprava zostavenia image: základný image Node je priamo v Dockerfile (build.yaml supervisor odmietal a použil image bez npm).
+
 ## 1.3.0
 
 - Prvé vydanie backendu Moje kydy ako Home Assistant add-on.
