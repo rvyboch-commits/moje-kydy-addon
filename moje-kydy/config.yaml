@@ -1,0 +1,27 @@
+name: Moje kydy Backend
+version: "1.4.0"
+slug: moje_kydy_backend
+description: >-
+  Backend aplikácie Moje kydy – synchronizácia poznámok pre telefón
+  a MCP server pre AI agentov. Náhrada cloudového backendu na Renderi.
+url: https://github.com/rvyboch-commits/moje-kydy-addon
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+hassio_api: false
+homeassistant_api: false
+host_network: false
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: HTTP backend (synchronizácia + MCP), zvonku len cez reverzné proxy s HTTPS
+watchdog: "http://[HOST]:[PORT:3000]/health"
+options:
+  mcp_token: ""
+  time_zone: "Europe/Bratislava"
+schema:
+  mcp_token: password
+  time_zone: str
